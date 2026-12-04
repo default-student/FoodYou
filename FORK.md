@@ -6,7 +6,7 @@ The widget opens the app's existing food search screen and chooses the meal whos
 
 ## Upstream updates and releases
 
-`.github/workflows/fork-release.yml` checks hourly for a newer stable upstream tag. It merges that tag into `main`, updates `.github/upstream-release-tag` only after the merge succeeds, and pushes only to this fork. Merge conflicts stop the run before a push. A successful merge is built and published as a fork-only release such as `v3.4.9-fork.123`.
+`.github/workflows/fork-release.yml` checks every other day (on odd-numbered days of the month) for a newer stable upstream tag. It merges that tag into `main`, updates `.github/upstream-release-tag` only after the merge succeeds, and pushes only to this fork. Merge conflicts stop the run before a push. A successful merge is built and published as a fork-only release such as `v3.4.9-fork.123`.
 
 The same workflow publishes a signed APK for pushes to `main` and manual runs. Fork release version codes combine the upstream Android version code with the workflow run number, so new releases remain above that upstream version. The package ID is `com.defaultstudent.foodyou`, allowing the fork to install beside upstream Food You. The fork has its own signing identity; APKs from the upstream project cannot update this fork and vice versa.
 
